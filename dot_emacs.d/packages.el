@@ -60,7 +60,9 @@
 
 (use-package magit-todos
   :after magit
-  :config (magit-todos-mode 1))
+  :config
+  (setq magit-todos-rg-extra-args '("--hidden"))
+  (magit-todos-mode 1))
 
 (use-package diff-hl
   :after magit
