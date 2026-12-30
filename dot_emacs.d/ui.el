@@ -11,6 +11,9 @@
 ;; Theme options
 (setq modus-themes-italic-constructs t)
 
+;; Wayland optimizations
+(setq-default pgtk-wait-for-event-timeout 0)
+
 ;;; Code:
 
 ;; Load theme and define font
