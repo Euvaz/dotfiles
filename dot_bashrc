@@ -14,3 +14,8 @@ if [[ -e /etc/bashrc ]]; then
 fi
 
 PS1="\[\e[38;5;4m\]\u@\h \[\e[38;5;13m\]\w \[\e[38;5;14m\]\$ \[\e[m\]"
+
+export PATH="$HOME/.local/bin:$PATH"
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
