@@ -2,6 +2,9 @@ export SHELL
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
+alias k='kubectl'
+alias m='minikube'
+alias t='talosctl'
 
 if [[ $- != *i* ]]
 then
@@ -18,4 +21,9 @@ PS1="\[\e[38;5;4m\]\u@\h \[\e[38;5;13m\]\w \[\e[38;5;14m\]\$ \[\e[m\]"
 export PATH="$HOME/.local/bin:$PATH"
 if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
+fi
+
+if command -v kubectl >/dev/null; then
+    source <(kubectl completion bash)
+    complete -o default -F __start_kubectl k
 fi
