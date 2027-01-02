@@ -23,6 +23,10 @@ if [ -f "$HOME/.cargo/env" ]; then
     . "$HOME/.cargo/env"
 fi
 
+if command -v mise >/dev/null; then
+    eval "$(mise activate bash)"
+fi
+
 if command -v kubectl >/dev/null; then
     source <(kubectl completion bash)
     complete -o default -F __start_kubectl k
